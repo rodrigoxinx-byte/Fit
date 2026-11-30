@@ -1,0 +1,384 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado de bem-estar, preferências alimentares, alergias e metas diárias do utilizador.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoUrl": { "type": "string", "maxLength": 150000 },
+        "age": { "type": "number" },
+        "dietaryPreferences": { "type": "array" },
+        "allergies": { "type": "array" },
+        "wellnessGoals": { "type": "array" },
+        "dailyCalorieTarget": { "type": "number" },
+        "dailyProteinTarget": { "type": "number" },
+        "dailyCarbsTarget": { "type": "number" },
+        "dailyFatTarget": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "dailyCalorieTarget",
+        "dailyProteinTarget",
+        "dailyCarbsTarget",
+        "dailyFatTarget",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealRecord": {
+      "title": "MealRecord",
+      "description": "Registo de refeição analisada por IA ou adicionada manualmente no diário alimentar.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mealName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mealCategory": {
+          "type": "string",
+          "enum": ["Pequeno-almoço", "Almoço", "Jantar", "Lanche"]
+        },
+        "imageDataUrl": { "type": "string", "maxLength": 350000 },
+        "analyzedAt": { "type": "string", "maxLength": 40 },
+        "foods": { "type": "array" },
+        "totalCalories": { "type": "number" },
+        "totalProteinG": { "type": "number" },
+        "totalCarbsG": { "type": "number" },
+        "totalFatG": { "type": "number" },
+        "totalFiberG": { "type": "number" },
+        "micronutrients": { "type": "array" },
+        "allergens": { "type": "array" },
+        "nutritionalEvaluation": { "type": "string", "maxLength": 2000 },
+        "suggestions": { "type": "array" },
+        "isEdited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "mealName",
+        "mealCategory",
+        "analyzedAt",
+        "foods",
+        "totalCalories",
+        "totalProteinG",
+        "totalCarbsG",
+        "totalFatG",
+        "totalFiberG",
+        "nutritionalEvaluation",
+        "isEdited",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssistantMessage": {
+      "title": "AssistantMessage",
+      "description": "Mensagem do histórico privado com o AI Food Coach.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "role", "content", "createdAt"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Registo individual de consumo diário de água em mililitros.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amountMl": { "type": "number" },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 12 },
+        "loggedAt": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "amountMl", "dateKey", "loggedAt", "createdAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Item favorito (refeição, receita, alimento ou produto embalado) organizado por coleção.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["meal", "recipe", "food", "product"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "collectionName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 350000 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "barcode": { "type": "string", "maxLength": 32 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "calories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "fiberG": { "type": "number" },
+        "isDeclaredNutrition": { "type": "boolean" },
+        "ingredients": { "type": "array" },
+        "steps": { "type": "array" },
+        "allergens": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "itemType",
+        "title",
+        "collectionName",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "fiberG",
+        "isDeclaredNutrition",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShoppingListDoc": {
+      "title": "ShoppingListDoc",
+      "description": "Lista de compras inteligente organizada por categorias e reutilizável.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "items": { "type": "array" },
+        "isArchived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "items", "isArchived", "createdAt", "updatedAt"]
+    },
+    "MealPlanDoc": {
+      "title": "MealPlanDoc",
+      "description": "Plano semanal de refeições gerado ou ajustado pelo utilizador.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weekLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "days": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "weekLabel", "days", "createdAt", "updatedAt"]
+    },
+    "UserSettingsDoc": {
+      "title": "UserSettingsDoc",
+      "description": "Preferências da aplicação: meta de hidratação, coleções, lembretes e pré-registo FitAI Pro.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dailyWaterTargetMl": { "type": "number" },
+        "favoriteCollections": { "type": "array" },
+        "notifications": { "type": "object" },
+        "autoSaveScans": { "type": "boolean" },
+        "premiumWaitlist": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "dailyWaterTargetMl",
+        "favoriteCollections",
+        "notifications",
+        "autoSaveScans",
+        "premiumWaitlist",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PantryItem": {
+      "title": "PantryItem",
+      "description": "Alimento armazenado no inventário do utilizador (Fridge AI & Food Expiry AI).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "quantityLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "storageLocation": { "type": "string", "enum": ["frigorifico", "congelador", "despensa"] },
+        "expiryDate": { "type": "string", "minLength": 10, "maxLength": 12 },
+        "source": { "type": "string", "enum": ["manual", "fridge_ai", "shopping"] },
+        "notes": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "quantityLabel",
+        "category",
+        "storageLocation",
+        "expiryDate",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChallengeProgress": {
+      "title": "ChallengeProgress",
+      "description": "Estado de participação do utilizador num desafio alimentar.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengeKey": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "joinedAt": { "type": "string", "maxLength": 40 },
+        "completedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "challengeKey", "title", "status", "joinedAt", "createdAt", "updatedAt"]
+    },
+    "CustomMenuDoc": {
+      "title": "CustomMenuDoc",
+      "description": "Menu temático criado no Smart Menu Creator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "theme": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "daysCount": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 600 },
+        "days": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "theme", "daysCount", "days", "createdAt", "updatedAt"]
+    },
+    "WeeklyReportDoc": {
+      "title": "WeeklyReportDoc",
+      "description": "Snapshot de relatório semanal gerado com base nos registos reais do utilizador.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weekLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "wins": { "type": "array" },
+        "focusAreas": { "type": "array" },
+        "patterns": { "type": "array" },
+        "metrics": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "weekLabel", "summary", "wins", "focusAreas", "metrics", "createdAt"]
+    },
+    "CommunityRecipe": {
+      "title": "CommunityRecipe",
+      "description": "Receita partilhada na Comunidade FitAI por um utilizador autenticado.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "mealType": { "type": "string", "enum": ["Pequeno-almoço", "Almoço", "Jantar", "Lanche"] },
+        "prepTimeMin": { "type": "number" },
+        "servings": { "type": "number" },
+        "ingredients": { "type": "array" },
+        "steps": { "type": "array" },
+        "nutritionEstimate": { "type": "object" },
+        "tags": { "type": "array" },
+        "likesCount": { "type": "number" },
+        "likedByUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "authorName",
+        "title",
+        "description",
+        "mealType",
+        "prepTimeMin",
+        "servings",
+        "ingredients",
+        "steps",
+        "nutritionEstimate",
+        "likesCount",
+        "likedByUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado do utilizador autenticado."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealRecord" },
+      "description": "Refeições analisadas e guardadas pelo utilizador."
+    },
+    "/users/{userId}/assistantMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/AssistantMessage" },
+      "description": "Histórico privado de conversação com o AI Food Coach."
+    },
+    "/users/{userId}/waterLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "Registos privados de hidratação diária."
+    },
+    "/users/{userId}/favorites/{favId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "Favoritos e coleções personalizadas do utilizador."
+    },
+    "/users/{userId}/shoppingLists/{listId}": {
+      "schema": { "$ref": "#/entities/ShoppingListDoc" },
+      "description": "Listas de compras inteligentes guardadas pelo utilizador."
+    },
+    "/users/{userId}/mealPlans/{planId}": {
+      "schema": { "$ref": "#/entities/MealPlanDoc" },
+      "description": "Planos semanais de refeições do utilizador."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettingsDoc" },
+      "description": "Preferências de hidratação, notificações e coleções do utilizador."
+    },
+    "/users/{userId}/pantryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/PantryItem" },
+      "description": "Inventário alimentar e datas de validade (Fridge AI & Food Expiry AI)."
+    },
+    "/users/{userId}/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/ChallengeProgress" },
+      "description": "Desafios alimentares ativos e concluídos do utilizador."
+    },
+    "/users/{userId}/customMenus/{menuId}": {
+      "schema": { "$ref": "#/entities/CustomMenuDoc" },
+      "description": "Menus temáticos guardados no Smart Menu Creator."
+    },
+    "/users/{userId}/weeklyReports/{reportId}": {
+      "schema": { "$ref": "#/entities/WeeklyReportDoc" },
+      "description": "Relatórios semanais de progresso guardados pelo utilizador."
+    },
+    "/communityRecipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/CommunityRecipe" },
+      "description": "Receitas partilhadas na Comunidade FitAI (leitura autenticada, criação/edição/eliminação do autor, gostos autenticados)."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "FitAI",
+  "description": "Plataforma inteligente de nutrição e fitness com análise automática de refeições por fotografia.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
