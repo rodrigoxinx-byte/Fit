@@ -48,6 +48,10 @@ async function defaultVerifyToken(
 
 export function createFitAIApp(deps?: FitAIAppDeps): Express {
   const app = express();
+  // Cloud Run (or any reverse proxy) appends the real client IP to X-Forwarded-For.
+  // Trust only the configured number of hops so req.ip cannot be spoofed by the client.
+  const trustProxyHops = Number(process.env.FITAI_TRUST_PROXY_HOPS ?? '1');
+  app.set('trust proxy', Number.isInteger(trustProxyHops) && trustProxyHops >= 0 ? trustProxyHops : 1);
   app.use(express.json({ limit: '15mb' }));
 
   const usage = deps?.usageService ?? aiUsageService;
@@ -72,10 +76,8 @@ export function createFitAIApp(deps?: FitAIAppDeps): Express {
         }
       }
     }
-    const rawIp =
-      (typeof req.headers['x-forwarded-for'] === 'string'
-        ? req.headers['x-forwarded-for'].split(',')[0].trim()
-        : req.ip) || 'anonymous';
+    // req.ip honours the trusted proxy setting above; the raw header is client-controlled.
+    const rawIp = req.ip || 'anonymous';
     return {
       callerId: `guest_${rawIp.replace(/[^a-zA-Z0-9_.-]/g, '_')}`,
       uid: null,
